@@ -5,6 +5,12 @@ if (existsSync(".env") && typeof process.loadEnvFile === "function") {
   process.loadEnvFile(".env");
 }
 
+// An empty credential variable (e.g. `ANTHROPIC_API_KEY=` copied from .env.example) can shadow
+// other credential sources such as an `ant auth login` profile, so drop empty ones.
+for (const key of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"]) {
+  if (process.env[key] !== undefined && process.env[key]!.trim() === "") delete process.env[key];
+}
+
 function num(value: string | undefined, fallback: number): number {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : fallback;
