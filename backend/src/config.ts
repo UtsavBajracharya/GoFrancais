@@ -27,7 +27,7 @@ export const config = {
   nodeEnv,
   port: num(process.env.PORT, 4000),
   databaseUrl:
-    process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5433/gofrancais",
+    process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:5434/gofrancais",
   jwtSecret: jwtSecret || "dev-only-insecure-secret-change-me-please-0123456789",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
   corsOrigin: (process.env.CORS_ORIGIN ?? "http://localhost:3000")

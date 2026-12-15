@@ -1,4 +1,4 @@
-# Local PostgreSQL for GoFrançais. Uses host port 5433 so it never clashes with a
+# Local PostgreSQL for GoFrançais. Uses host port 5434 so it never clashes with a
 # locally installed PostgreSQL on 5432.
 services:
   db:
@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: gofrancais
     ports:
-      - "5433:5432"
+      - "5434:5432"
     volumes:
       - gofrancais-pgdata:/var/lib/postgresql/data
     healthcheck:
