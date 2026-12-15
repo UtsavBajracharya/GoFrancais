@@ -118,7 +118,7 @@ export const quizzes: SeedQuiz[] = [
     questions: [
       mcq("q1", "___ ses efforts, il n'a pas réussi l'examen.", "Despite his efforts, he didn't pass the exam.", [["Malgré", "despite"], ["Grâce à", "thanks to"], ["Puisque", "since"]], 0, "Malgré + noun = despite."),
       mcq("q2", "Il a beaucoup travaillé, ___ il a réussi.", "He worked a lot, so he succeeded.", [["pourtant", "yet"], ["c'est pourquoi", "that's why"], ["bien que", "although"]], 1, "Consequence: c'est pourquoi."),
-      mcq("q3", "Même s'il ___ tard, je l'attendrai.", "Even if he arrives late, I'll wait for him.", [["arrive", "indicative"], ["arrive (subj.)", "—"], ["arriverait", "—"]], 0, "Même si takes the indicative."),
+      mcq("q3", "Même s'il ___ tard, je l'attendrai.", "Even if he arrives late, I'll wait for him.", [["arrive", "present"], ["arriverait", "conditional"], ["soit arrivé", "subjunctive"]], 0, "Même si + present for a real possibility — never the conditional or subjunctive after si."),
       mcq("q4", "Bien qu'elle ___ raison, personne ne l'écoute.", "Although she is right, nobody listens to her.", [["a", "—"], ["ait", "—"], ["aura", "—"]], 1, "Bien que + subjunctive: ait."),
       mcq("q5", "« En revanche » exprime :", "'En revanche' expresses:", [["la cause", "cause"], ["l'opposition", "contrast"], ["l'addition", "addition"]], 1, "En revanche = on the other hand."),
       fill("q6", "Étant ___ que le magasin est fermé, revenons demain. (given that)", "Given that the shop is closed, let's come back tomorrow.", ["donné"], "Étant donné que = given that."),

@@ -149,7 +149,7 @@ export interface SeedResource {
   title: string;
   title_fr: string;
   description: string;
-  category: "grammar" | "vocabulary" | "exam-guide" | "culture";
+  category: "grammar" | "vocabulary" | "pronunciation" | "exam-guide" | "culture";
   level: string;
   read_min: number;
   body: string;
