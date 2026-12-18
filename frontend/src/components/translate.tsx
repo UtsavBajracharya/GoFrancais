@@ -182,6 +182,13 @@ export function WordPopoverProvider({ children }: { children: ReactNode }) {
 
 const WORD_RE = /([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:['’][A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*(?:-[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*['’]?)/;
 
+/** Cheap heuristic for mixed-language content (tables, markdown): does this string look French? */
+export function looksFrench(text: string) {
+  return /[àâçéèêëîïôûùüÿœ«»]|\b(je|j'|tu|il|elle|nous|vous|ils|elles|le|la|les|un|une|des|du|de|est|sont|que|qui|avec|pour|dans|sur|pas|très|bonjour|merci)\b/i.test(
+    text,
+  );
+}
+
 /** Renders French text where every word can be clicked to see its translation. */
 export function FrText({ text, context, className }: { text: string; context?: string; className?: string }) {
   const open = useContext(WordPopoverContext);

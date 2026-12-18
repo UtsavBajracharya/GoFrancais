@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
 const TOKEN_KEY = "gf_token";
@@ -15,6 +15,10 @@ export class ApiError extends Error {
   }
 }
 
+// ───────────────────────── Token store ─────────────────────────
+
+const tokenListeners = new Set<() => void>();
+
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(TOKEN_KEY);
@@ -23,7 +27,23 @@ export function getToken(): string | null {
 export function setToken(token: string | null) {
   if (token) window.localStorage.setItem(TOKEN_KEY, token);
   else window.localStorage.removeItem(TOKEN_KEY);
+  tokenListeners.forEach((l) => l());
 }
+
+/** Subscribe to token changes in this tab and in other tabs (for useSyncExternalStore). */
+export function subscribeToken(listener: () => void) {
+  tokenListeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === TOKEN_KEY) listener();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    tokenListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+// ───────────────────────── Requests ─────────────────────────
 
 type Options = { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown; signal?: AbortSignal };
 
@@ -52,39 +72,39 @@ export async function api<T = unknown>(path: string, opts: Options = {}): Promis
   return data as T;
 }
 
-/** Fetch on mount / when `path` changes. Pass null to skip. */
+interface FetchState<T> {
+  /** Which request (path + reload counter) this state belongs to. */
+  key: string | null;
+  data: T | null;
+  error: string | null;
+}
+
+/**
+ * Fetch on mount and whenever `path` changes. Pass null to skip. While a new request is in flight
+ * the previous data stays available, so pages don't flash empty on reload.
+ */
 export function useApi<T>(path: string | null) {
-  const [data, setData] = useState<T | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(path !== null);
   const [version, setVersion] = useState(0);
-  const mounted = useRef(true);
+  const [state, setState] = useState<FetchState<T>>({ key: null, data: null, error: null });
+  const key = path === null ? null : `${version}:${path}`;
 
   useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (path === null) return;
+    if (path === null || key === null) return;
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
     api<T>(path, { signal: controller.signal })
-      .then((d) => {
-        if (mounted.current) setData(d);
-      })
+      .then((data) => setState({ key, data, error: null }))
       .catch((err: Error) => {
-        if (err.name !== "AbortError" && mounted.current) setError(err.message);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted && mounted.current) setLoading(false);
+        if (err.name !== "AbortError") setState((s) => ({ key, data: s.data, error: err.message }));
       });
     return () => controller.abort();
-  }, [path, version]);
+  }, [path, key]);
 
+  const setData: Dispatch<SetStateAction<T | null>> = useCallback(
+    (action) => setState((s) => ({ ...s, data: typeof action === "function" ? (action as (prev: T | null) => T | null)(s.data) : action })),
+    [],
+  );
   const reload = useCallback(() => setVersion((v) => v + 1), []);
-  return { data, setData, error, loading, reload };
+
+  const loading = key !== null && state.key !== key;
+  return { data: state.data, setData, error: loading ? null : state.error, loading, reload };
 }

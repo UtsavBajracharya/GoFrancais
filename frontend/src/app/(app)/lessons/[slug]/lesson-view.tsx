@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookmarkCheck, BookmarkPlus, CheckCircle2, Clock, Lightbulb, MessagesSquare, PartyPopper } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { gradeLocally, QuestionCard } from "@/components/QuestionCard";
-import { Bilingual, FrText, SpeakButton } from "@/components/translate";
+import { Bilingual, FrText, looksFrench, SpeakButton } from "@/components/translate";
 import { Badge, Button, Card, ErrorBox, LinkButton, PageLoader } from "@/components/ui";
 import { api, useApi } from "@/lib/api";
 import { usePrefs } from "@/lib/auth";
@@ -17,11 +17,6 @@ interface LessonResponse {
   next: { slug: string; title: string } | null;
   position: number;
   total: number;
-}
-
-/** Table cells that contain French get clickable words; header/English columns stay plain. */
-function looksFrench(text: string) {
-  return /[àâçéèêëîïôûùüÿœ]|\b(je|tu|il|elle|nous|vous|ils|le|la|les|un|une|des|du|de|est|sont|que)\b/i.test(text);
 }
 
 function Section({ s }: { s: LessonSection }) {
@@ -138,6 +133,11 @@ function VocabRow({ v }: { v: VocabItem }) {
 
 export function LessonView() {
   const { slug } = useParams<{ slug: string }>();
+  // Keyed by slug so answers, timers and completion state start fresh on every lesson.
+  return <LessonBody key={slug} slug={slug} />;
+}
+
+function LessonBody({ slug }: { slug: string }) {
   const { data, error, loading, reload, setData } = useApi<LessonResponse>(`/lessons/${slug}`);
   const [answers, setAnswers] = useState<Record<string, number | string>>({});
   const [checked, setChecked] = useState(false);
@@ -147,10 +147,7 @@ export function LessonView() {
 
   useEffect(() => {
     startedAt.current = Date.now();
-    setAnswers({});
-    setChecked(false);
-    setJustCompleted(null);
-  }, [slug]);
+  }, []);
 
   if (loading && !data) return <PageLoader />;
   if (error || !data) return <ErrorBox message={error ?? "Lesson not found"} onRetry={reload} />;

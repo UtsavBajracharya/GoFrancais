@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useClientValue } from "./client";
 
 // ───────────────────────── Text-to-speech ─────────────────────────
 
@@ -28,6 +29,11 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 
 export function ttsSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
+}
+
+/** Hydration-safe check: `null` until mounted, then whether speech synthesis exists. */
+export function useTtsSupported(): boolean | null {
+  return useClientValue<boolean | null>(ttsSupported, null);
 }
 
 export function stopSpeaking() {
@@ -134,7 +140,7 @@ const ERROR_MESSAGES: Record<string, string> = {
  * once the learner stops speaking.
  */
 export function useSpeechRecognition(opts: { lang?: string; onFinal: (text: string) => void }) {
-  const [supported, setSupported] = useState(false);
+  const supported = useClientValue(() => getRecognitionCtor() !== null, false);
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -145,10 +151,7 @@ export function useSpeechRecognition(opts: { lang?: string; onFinal: (text: stri
     onFinalRef.current = opts.onFinal;
   }, [opts.onFinal]);
 
-  useEffect(() => {
-    setSupported(getRecognitionCtor() !== null);
-    return () => recRef.current?.abort();
-  }, []);
+  useEffect(() => () => recRef.current?.abort(), []);
 
   const start = useCallback(() => {
     const Ctor = getRecognitionCtor();

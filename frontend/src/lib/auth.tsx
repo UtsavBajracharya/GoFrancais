@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, getToken, setToken } from "./api";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { api, getToken, setToken, subscribeToken } from "./api";
 import type { Meta, User } from "./types";
 
 type Status = "loading" | "authed" | "guest";
@@ -21,30 +21,39 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [status, setStatus] = useState<Status>("loading");
+  // null until hydrated, then whether a token is stored. Updates when the token changes (any tab).
+  const hasToken = useSyncExternalStore(subscribeToken, () => getToken() !== null, () => null);
   const [user, setUser] = useState<User | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
+  const status: Status = hasToken === null ? "loading" : !hasToken ? "guest" : user ? "authed" : "loading";
 
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
-    setStatus("guest");
   }, []);
 
   const refreshUser = useCallback(async () => {
     const { user } = await api<{ user: User }>("/me");
     setUser(user);
-    setStatus("authed");
   }, []);
 
   useEffect(() => {
-    api<Meta>("/meta").then(setMeta).catch(() => setMeta(null));
-    if (!getToken()) {
-      setStatus("guest");
-      return;
-    }
-    refreshUser().catch(() => logout());
-  }, [refreshUser, logout]);
+    api<Meta>("/meta")
+      .then(setMeta)
+      .catch(() => setMeta(null));
+  }, []);
+
+  // Load the profile whenever a token appears (page load, login, another tab).
+  useEffect(() => {
+    if (!hasToken) return;
+    let cancelled = false;
+    api<{ user: User }>("/me")
+      .then(({ user }) => !cancelled && setUser(user))
+      .catch(() => !cancelled && logout());
+    return () => {
+      cancelled = true;
+    };
+  }, [hasToken, logout]);
 
   useEffect(() => {
     const onUnauthorized = () => logout();
@@ -54,16 +63,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const res = await api<{ token: string; user: User }>("/auth/login", { body: { email, password } });
-    setToken(res.token);
     setUser(res.user);
-    setStatus("authed");
+    setToken(res.token);
   }, []);
 
   const register = useCallback(async (data: { name: string; email: string; password: string; level: string; target_exam: string }) => {
     const res = await api<{ token: string; user: User }>("/auth/register", { body: data });
-    setToken(res.token);
     setUser(res.user);
-    setStatus("authed");
+    setToken(res.token);
   }, []);
 
   const updateUser = useCallback(async (patch: Partial<User>) => {
@@ -73,7 +80,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ status, user, meta, login, register, logout, updateUser, refreshUser }),
+    () => ({ status, user: status === "authed" ? user : null, meta, login, register, logout, updateUser, refreshUser }),
     [status, user, meta, login, register, logout, updateUser, refreshUser],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

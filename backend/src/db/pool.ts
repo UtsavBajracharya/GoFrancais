@@ -5,6 +5,8 @@ import { config } from "../config.js";
 pg.types.setTypeParser(20, (v) => Number(v));
 // NUMERIC (AVG etc.) as numbers.
 pg.types.setTypeParser(1700, (v) => Number(v));
+// DATE → keep "YYYY-MM-DD" (a JS Date would shift by the server's timezone).
+pg.types.setTypeParser(1082, (v) => v);
 
 export const pool = new pg.Pool({
   connectionString: config.databaseUrl,

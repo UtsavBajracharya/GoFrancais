@@ -18,7 +18,7 @@ export default function LoginPage() {
     if (status === "authed") router.replace("/dashboard");
   }, [status, router]);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setError(null);
     setLoading(true);

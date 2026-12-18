@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, BookMarked, BookOpen, Clock, Flame, Headphones, Mic, PenLine, Star, Target, Trophy } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Badge, Card, ErrorBox, formatDateTime, PageLoader, ProgressBar } from "@/components/ui";
 import { useApi } from "@/lib/api";
+import { daysUntil, useClientValue } from "@/lib/client";
 import type { Attempt } from "@/lib/types";
 
 interface DashboardData {
@@ -26,26 +26,14 @@ const MODULE_META: Record<string, { label: string; icon: typeof BookOpen; href: 
   speaking: { label: "Speaking", icon: Mic, href: "/speaking", color: "bg-rose-500" },
 };
 
-function useGreeting() {
-  // Computed after mount: the current time isn't available during prerendering.
-  const [greeting, setGreeting] = useState({ fr: "Bonjour", en: "Hello" });
-  useEffect(() => {
-    const h = new Date().getHours();
-    if (h >= 18) setGreeting({ fr: "Bonsoir", en: "Good evening" });
-  }, []);
-  return greeting;
-}
+const GREETINGS = { day: { fr: "Bonjour", en: "Hello" }, evening: { fr: "Bonsoir", en: "Good evening" } };
 
 export default function DashboardPage() {
   const { data, error, loading, reload } = useApi<DashboardData>("/dashboard");
-  const greeting = useGreeting();
-  const [daysToExam, setDaysToExam] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (data?.user.exam_date) {
-      setDaysToExam(Math.ceil((new Date(data.user.exam_date).getTime() - Date.now()) / 86_400_000));
-    }
-  }, [data?.user.exam_date]);
+  // The current time is only read on the client (it isn't available while prerendering).
+  const greeting = GREETINGS[useClientValue<keyof typeof GREETINGS>(() => (new Date().getHours() >= 18 ? "evening" : "day"), "day")];
+  const examDate = data?.user.exam_date ?? null;
+  const daysToExam = useClientValue(() => (examDate ? daysUntil(examDate) : null), null);
 
   if (loading && !data) return <PageLoader />;
   if (error || !data) return <ErrorBox message={error ?? "Could not load your dashboard"} onRetry={reload} />;
