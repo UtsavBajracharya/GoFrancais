@@ -144,6 +144,8 @@ export function useSpeechRecognition(opts: { lang?: string; onFinal: (text: stri
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
   const [error, setError] = useState<string | null>(null);
+  /** The browser or the user refused microphone access: stop offering voice input. */
+  const [denied, setDenied] = useState(false);
   const recRef = useRef<Recognition | null>(null);
   const finalRef = useRef("");
   const onFinalRef = useRef(opts.onFinal);
@@ -177,6 +179,7 @@ export function useSpeechRecognition(opts: { lang?: string; onFinal: (text: stri
       setInterim((finalRef.current + interimText).trim());
     };
     rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") setDenied(true);
       if (e.error !== "aborted") setError(ERROR_MESSAGES[e.error] ?? `Speech recognition error: ${e.error}`);
     };
     rec.onend = () => {
@@ -202,5 +205,5 @@ export function useSpeechRecognition(opts: { lang?: string; onFinal: (text: stri
     setInterim("");
   }, []);
 
-  return { supported, listening, interim, error, start, stop, cancel, clearError: () => setError(null) };
+  return { supported, denied, listening, interim, error, start, stop, cancel, clearError: () => setError(null) };
 }

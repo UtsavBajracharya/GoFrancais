@@ -75,7 +75,7 @@ export function ConversationExercise({ exercise }: { exercise: Exercise<Speaking
 
   const sendRef = useRef<(text: string) => void>(() => {});
   const rec = useSpeechRecognition({ lang: "fr-FR", onFinal: (text) => sendRef.current(text) });
-  const micAvailable = rec.supported;
+  const micAvailable = rec.supported && !rec.denied;
   const startListening = rec.start;
 
   /** Bot says a line out loud, then (optionally) hands the microphone back. */
