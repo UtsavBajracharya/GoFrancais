@@ -11,7 +11,7 @@ export function cn(...classes: (string | false | null | undefined)[]) {
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "success";
 const variants: Record<Variant, string> = {
   primary: "bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/20 disabled:bg-brand-300",
-  secondary: "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300 disabled:text-slate-400",
+  secondary: "bg-surface text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300 disabled:text-slate-400",
   ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
   danger: "bg-accent-500 text-white hover:bg-accent-600 disabled:opacity-50",
   success: "bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50",
@@ -69,7 +69,7 @@ export function LinkButton({
 
 export function Card({ className, children, ...props }: ComponentProps<"div">) {
   return (
-    <div className={cn("rounded-2xl bg-white ring-1 ring-slate-200/80 shadow-sm", className)} {...props}>
+    <div className={cn("rounded-2xl bg-surface ring-1 ring-slate-200/80 shadow-sm", className)} {...props}>
       {children}
     </div>
   );
@@ -153,7 +153,7 @@ export function PageHeader({ title, subtitle, fr, actions, icon }: { title: stri
 
 export function EmptyState({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white/60 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-surface/60 px-6 py-12 text-center">
       {icon && <div className="mb-3 text-slate-400">{icon}</div>}
       <p className="font-semibold text-slate-800">{title}</p>
       {children && <div className="mt-1 max-w-md text-sm text-slate-500">{children}</div>}
@@ -173,17 +173,17 @@ export function Field({ label, error, hint, children }: { label: string; error?:
 }
 
 export const inputClass =
-  "block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-slate-900 ring-1 ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-slate-50";
+  "block w-full rounded-xl border-0 bg-surface px-3.5 py-2.5 text-slate-900 ring-1 ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:bg-slate-50";
 
 export function ScoreRing({ score, size = 96, label }: { score: number; size?: number; label?: string }) {
   const r = (size - 10) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(100, score));
-  const color = v >= 80 ? "#059669" : v >= 50 ? "#2543e0" : "#e5484d";
+  const color = v >= 80 ? "var(--text-color-emerald-600)" : v >= 50 ? "var(--text-color-brand-600)" : "var(--color-accent-500)";
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#e2e8f0" strokeWidth={8} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--background-color-slate-200)" strokeWidth={8} fill="none" />
         <circle
           cx={size / 2}
           cy={size / 2}

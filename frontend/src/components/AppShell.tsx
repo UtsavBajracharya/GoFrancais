@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Suspense, useEffect, useState, type ComponentType } from "react";
 import { useAuth, usePrefs } from "@/lib/auth";
+import { ThemeToggle } from "./theme";
 import { SelectionTranslator, WordPopoverProvider } from "./translate";
 import { cn, PageLoader } from "./ui";
 
@@ -110,9 +111,9 @@ export function Logo({ className }: { className?: string }) {
     <Link href="/dashboard" className={cn("flex items-center gap-2.5", className)}>
       <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl text-sm font-black text-white shadow-sm">
         <span className="absolute inset-y-0 left-0 w-1/3 bg-brand-600" />
-        <span className="absolute inset-y-0 left-1/3 w-1/3 bg-slate-100" />
+        <span className="absolute inset-y-0 left-1/3 w-1/3 bg-(--color-slate-100)" />
         <span className="absolute inset-y-0 right-0 w-1/3 bg-accent-500" />
-        <span className="relative text-slate-900">Go</span>
+        <span className="relative text-(--color-slate-900)">Go</span>
       </span>
       <span className="text-lg font-bold tracking-tight text-slate-900">
         Go<span className="text-brand-600">Français</span>
@@ -128,7 +129,7 @@ function TranslationToggle() {
       onClick={() => setShowTranslations(!showTranslations)}
       className={cn(
         "flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 transition-colors",
-        showTranslations ? "bg-brand-50 text-brand-700 ring-brand-200" : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50",
+        showTranslations ? "bg-brand-50 text-brand-700 ring-brand-200" : "bg-surface text-slate-600 ring-slate-200 hover:bg-slate-50",
       )}
       aria-pressed={showTranslations}
       title="Show English translations under French text by default"
@@ -170,7 +171,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <WordPopoverProvider>
       <div className="min-h-screen lg:pl-64">
         {/* Desktop sidebar */}
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-surface lg:flex">
           <div className="flex h-16 items-center px-5">
             <Logo />
           </div>
@@ -181,19 +182,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {mobileOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-white shadow-xl">
+            <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-surface shadow-xl">
               <div className="flex h-16 items-center justify-between px-5">
                 <Logo />
-                <button onClick={() => setMobileOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Close menu">
-                  <X className="size-5" />
-                </button>
+                <div className="flex items-center">
+                  <ThemeToggle />
+                  <button onClick={() => setMobileOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Close menu">
+                    <X className="size-5" />
+                  </button>
+                </div>
               </div>
               <Sidebar onNavigate={() => setMobileOpen(false)} />
             </aside>
           </div>
         )}
 
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/80 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-surface/80 px-4 backdrop-blur sm:px-6">
           <button onClick={() => setMobileOpen(true)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
             <Menu className="size-5" />
           </button>
@@ -202,6 +206,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="ml-auto flex items-center gap-2">
             <TranslationToggle />
+            {/* On phones the header is full, so the toggle is in the menu drawer. */}
+            <ThemeToggle className="hidden sm:block" />
             <div className="hidden items-center gap-1.5 rounded-xl bg-orange-50 px-3 py-2 text-sm font-semibold text-orange-600 sm:flex" title="Daily streak">
               <Flame className="size-4" />
               {user.streak}

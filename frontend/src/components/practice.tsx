@@ -105,7 +105,7 @@ export function ResultBanner({
 export function DiffLine({ result, label }: { result: DiffResult; label?: string }) {
   const acc = Math.round(result.accuracy);
   return (
-    <div className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+    <div className="rounded-xl bg-surface p-4 ring-1 ring-slate-200">
       <div className="mb-2 flex items-center justify-between gap-2">
         {label && <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</span>}
         <Badge color={acc >= 90 ? "green" : acc >= 60 ? "blue" : "rose"}>{acc}% match</Badge>

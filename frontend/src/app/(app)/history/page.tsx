@@ -68,7 +68,7 @@ function DetailPanel({ id, onClose, onDeleted }: { id: number; onClose: () => vo
         aria-modal="true"
         aria-label="Activity details"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-5 py-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200 bg-surface px-5 py-3">
           <h2 className="font-semibold text-slate-900">Activity details</h2>
           <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100" aria-label="Close">
             <X className="size-5" />
@@ -205,7 +205,7 @@ export default function HistoryPage() {
             }}
             className={cn(
               "rounded-full px-3 py-1 text-sm font-medium",
-              type === t.id ? "bg-brand-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50",
+              type === t.id ? "bg-brand-600 text-white" : "bg-surface text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50",
             )}
           >
             {t.label}
@@ -218,7 +218,7 @@ export default function HistoryPage() {
               setModule(e.target.value);
               setPage(1);
             }}
-            className="rounded-full bg-white px-3 py-1 text-sm text-slate-600 ring-1 ring-slate-200"
+            className="rounded-full bg-surface px-3 py-1 text-sm text-slate-600 ring-1 ring-slate-200"
             aria-label="Filter by module"
           >
             {MODULES.map((m) => (

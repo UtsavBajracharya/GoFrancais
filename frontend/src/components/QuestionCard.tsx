@@ -38,7 +38,7 @@ export function QuestionCard({
     <div
       className={cn(
         "rounded-2xl p-5 ring-1 transition-colors",
-        result ? (result.correct ? "bg-emerald-50/40 ring-emerald-300" : "bg-rose-50/40 ring-rose-300") : "bg-white ring-slate-200",
+        result ? (result.correct ? "bg-emerald-50/40 ring-emerald-300" : "bg-rose-50/40 ring-rose-300") : "bg-surface ring-slate-200",
       )}
     >
       <div className="flex items-start gap-3">
@@ -86,7 +86,7 @@ export function QuestionCard({
                           ? "bg-rose-50 ring-rose-400"
                           : selected
                             ? "bg-brand-50 ring-brand-400"
-                            : "bg-white ring-slate-200 hover:bg-slate-50 disabled:hover:bg-white",
+                            : "bg-surface ring-slate-200 hover:bg-slate-50 disabled:hover:bg-surface",
                     )}
                   >
                     <span

@@ -76,7 +76,7 @@ function Flashcards({ words, onDone, onUpdate }: { words: SavedWord[]; onDone: (
           if (!flipped) speak(card.word_fr, { rate: speechRate });
           setFlipped(!flipped);
         }}
-        className="flex min-h-72 w-full flex-col items-center justify-center gap-3 rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200 transition-shadow hover:shadow-md"
+        className="flex min-h-72 w-full flex-col items-center justify-center gap-3 rounded-3xl bg-surface p-8 text-center shadow-sm ring-1 ring-slate-200 transition-shadow hover:shadow-md"
       >
         <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{flipped ? "English" : "French"}</span>
         <span className="text-3xl font-bold text-slate-900" lang={flipped ? "en" : "fr"}>
@@ -279,7 +279,7 @@ export default function VocabularyPage() {
                   onClick={() => setFilter(f)}
                   className={cn(
                     "rounded-full px-3 py-1 text-sm font-medium capitalize",
-                    filter === f ? "bg-brand-600 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50",
+                    filter === f ? "bg-brand-600 text-white" : "bg-surface text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50",
                   )}
                 >
                   {f}

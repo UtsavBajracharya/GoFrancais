@@ -1,12 +1,16 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="flex flex-col px-6 py-8 sm:px-12">
-        <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
-          Go<span className="text-brand-600">Français</span>
-        </Link>
+        <div className="flex items-center justify-between">
+          <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
+            Go<span className="text-brand-600">Français</span>
+          </Link>
+          <ThemeToggle />
+        </div>
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-full max-w-md">{children}</div>
         </div>

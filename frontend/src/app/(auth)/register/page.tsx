@@ -86,7 +86,7 @@ export default function RegisterPage() {
                 onClick={() => setForm({ ...form, target_exam: x.value })}
                 className={cn(
                   "rounded-xl px-3 py-2.5 text-sm font-medium ring-1 transition-colors",
-                  form.target_exam === x.value ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50",
+                  form.target_exam === x.value ? "bg-brand-50 text-brand-700 ring-brand-300" : "bg-surface text-slate-600 ring-slate-200 hover:bg-slate-50",
                 )}
               >
                 {x.label}

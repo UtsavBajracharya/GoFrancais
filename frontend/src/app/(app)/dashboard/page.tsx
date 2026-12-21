@@ -234,7 +234,7 @@ export default function DashboardPage() {
           { href: "/quizzes", icon: Target, title: "Take a timed mini-mock", text: "Test yourself under exam conditions." },
           { href: "/translator", icon: BookMarked, title: "Translate anything", text: "French ↔ English with saved history." },
         ].map((q) => (
-          <Link key={q.href} href={q.href} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 transition-shadow hover:shadow-md">
+          <Link key={q.href} href={q.href} className="flex gap-3 rounded-2xl bg-surface p-4 ring-1 ring-slate-200 transition-shadow hover:shadow-md">
             <q.icon className="mt-0.5 size-5 text-brand-600" />
             <div>
               <p className="font-medium text-slate-900">{q.title}</p>

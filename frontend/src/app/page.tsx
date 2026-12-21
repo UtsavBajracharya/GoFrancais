@@ -29,17 +29,17 @@ const FEATURES = [
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       <LandingNav />
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 via-white to-white" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50 via-surface to-surface" />
         <div className="absolute -right-32 -top-32 -z-10 size-[28rem] rounded-full bg-brand-100/60 blur-3xl" />
         <div className="absolute -left-24 top-40 -z-10 size-72 rounded-full bg-rose-100/60 blur-3xl" />
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
           <div className="flex flex-col justify-center">
-            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200">
+            <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-3 py-1 text-sm font-medium text-brand-700 ring-1 ring-brand-200">
               <GraduationCap className="size-4" /> TCF &amp; TEF Canada preparation
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
@@ -53,7 +53,7 @@ export default function Landing() {
               <Link href="/register" className="inline-flex h-12 items-center rounded-xl bg-brand-600 px-6 font-semibold text-white shadow-lg shadow-brand-600/25 hover:bg-brand-700">
                 Start learning for free
               </Link>
-              <Link href="/login" className="inline-flex h-12 items-center rounded-xl bg-white px-6 font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
+              <Link href="/login" className="inline-flex h-12 items-center rounded-xl bg-surface px-6 font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50">
                 I already have an account
               </Link>
             </div>
@@ -68,7 +68,7 @@ export default function Landing() {
 
           {/* Product preview */}
           <div className="flex items-center">
-            <div className="w-full rounded-3xl bg-white p-6 shadow-2xl shadow-brand-900/10 ring-1 ring-slate-200">
+            <div className="w-full rounded-3xl bg-surface p-6 shadow-2xl shadow-brand-900/10 ring-1 ring-slate-200">
               <div className="mb-4 flex items-center justify-between">
                 <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">A2 · Reading</span>
                 <span className="text-xs text-slate-400">Apartment for rent</span>
@@ -78,7 +78,7 @@ export default function Landing() {
                 <span className="rounded bg-brand-200 px-0.5">lumineux</span> et balcon.
               </p>
               <p className="mt-1 text-sm italic text-slate-500">Two bedrooms, equipped kitchen, bright living room and balcony.</p>
-              <div className="relative mt-4 w-64 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-200">
+              <div className="relative mt-4 w-64 rounded-2xl bg-surface p-4 shadow-xl ring-1 ring-slate-200">
                 <p className="font-semibold text-slate-900" lang="fr">lumineux</p>
                 <p className="text-xs uppercase tracking-wide text-slate-400">adjective</p>
                 <p className="mt-1 font-medium text-brand-700">bright, full of light</p>
@@ -104,7 +104,7 @@ export default function Landing() {
         <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">Each module mirrors the TCF and TEF sections, from beginner to advanced.</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {MODULES.map((m) => (
-            <div key={m.title} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 transition-shadow hover:shadow-lg">
+            <div key={m.title} className="rounded-2xl bg-surface p-6 ring-1 ring-slate-200 transition-shadow hover:shadow-lg">
               <div className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
                 <m.icon className="size-5" />
               </div>
@@ -121,7 +121,7 @@ export default function Landing() {
         <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-2">
           {FEATURES.map((f) => (
             <div key={f.title} className="flex gap-4">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-brand-600 ring-1 ring-slate-200">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface text-brand-600 ring-1 ring-slate-200">
                 <f.icon className="size-5" />
               </div>
               <div>

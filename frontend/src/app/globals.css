@@ -19,15 +19,145 @@
   --color-brand-900: #1c2c75;
   --color-accent-500: #e5484d;
   --color-accent-600: #d13438;
+
+  /* Page background, and the cards, bars and inputs on top of it. Use bg-surface rather than bg-white
+     unless it must stay white in dark mode (e.g. on a coloured gradient). */
+  --color-canvas: #f6f7fb;
+  --color-surface: #ffffff;
+
+  /*
+   * Per-role shades. Tailwind looks up --text-color-*, --background-color-* etc. before --color-*, so
+   * text-brand-600 can lighten in dark mode while bg-brand-600 (under white text) stays the same.
+   * Shades not listed here look the same in both themes. If you start using a new light background or
+   * dark text shade, add it here and in the dark block below.
+   */
+  --background-color-slate-50: var(--color-slate-50);
+  --background-color-slate-100: var(--color-slate-100);
+  --background-color-slate-200: var(--color-slate-200);
+  --background-color-slate-300: var(--color-slate-300);
+  --background-color-brand-50: var(--color-brand-50);
+  --background-color-brand-100: var(--color-brand-100);
+  --background-color-brand-200: var(--color-brand-200);
+  --background-color-brand-300: var(--color-brand-300);
+  --background-color-emerald-50: var(--color-emerald-50);
+  --background-color-emerald-100: var(--color-emerald-100);
+  --background-color-amber-50: var(--color-amber-50);
+  --background-color-amber-100: var(--color-amber-100);
+  --background-color-rose-50: var(--color-rose-50);
+  --background-color-rose-100: var(--color-rose-100);
+  --background-color-orange-50: var(--color-orange-50);
+  --background-color-violet-50: var(--color-violet-50);
+  --text-color-slate-300: var(--color-slate-300);
+  --text-color-slate-400: var(--color-slate-400);
+  --text-color-slate-500: var(--color-slate-500);
+  --text-color-slate-600: var(--color-slate-600);
+  --text-color-slate-700: var(--color-slate-700);
+  --text-color-slate-800: var(--color-slate-800);
+  --text-color-slate-900: var(--color-slate-900);
+  --text-color-brand-500: var(--color-brand-500);
+  --text-color-brand-600: var(--color-brand-600);
+  --text-color-brand-700: var(--color-brand-700);
+  --text-color-brand-900: var(--color-brand-900);
+  --text-color-emerald-600: var(--color-emerald-600);
+  --text-color-emerald-700: var(--color-emerald-700);
+  --text-color-emerald-800: var(--color-emerald-800);
+  --text-color-amber-600: var(--color-amber-600);
+  --text-color-amber-700: var(--color-amber-700);
+  --text-color-amber-800: var(--color-amber-800);
+  --text-color-amber-900: var(--color-amber-900);
+  --text-color-rose-600: var(--color-rose-600);
+  --text-color-rose-700: var(--color-rose-700);
+  --text-color-rose-800: var(--color-rose-800);
+  --text-color-rose-900: var(--color-rose-900);
+  --text-color-orange-600: var(--color-orange-600);
+  --text-color-violet-700: var(--color-violet-700);
+  --border-color-slate-100: var(--color-slate-100);
+  --border-color-slate-200: var(--color-slate-200);
+  --border-color-slate-300: var(--color-slate-300);
+  --ring-color-slate-200: var(--color-slate-200);
+  --ring-color-slate-300: var(--color-slate-300);
+  --ring-color-brand-200: var(--color-brand-200);
+  --ring-color-brand-300: var(--color-brand-300);
+  --ring-color-amber-200: var(--color-amber-200);
+  --ring-color-rose-200: var(--color-rose-200);
+  --ring-color-rose-300: var(--color-rose-300);
+  --ring-color-emerald-300: var(--color-emerald-300);
+  --accent-color-brand-600: var(--color-brand-600);
 }
+
+/* Theme is set on <html> before first paint: see lib/theme.ts */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   color-scheme: light;
 }
 
+/* Screen only, so documents always print dark-on-white. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-canvas: #0b1120;
+    --color-surface: #131b2d;
+
+    --background-color-slate-50: #1a2338;
+    --background-color-slate-100: #212b42;
+    --background-color-slate-200: #2d3953;
+    --background-color-slate-300: #46546f;
+    --background-color-brand-50: #1a2750;
+    --background-color-brand-100: #213267;
+    --background-color-brand-200: #2c4187;
+    --background-color-brand-300: #2a386b;
+    --background-color-emerald-50: #0d2f2a;
+    --background-color-emerald-100: #114136;
+    --background-color-amber-50: #33270f;
+    --background-color-amber-100: #4a3713;
+    --background-color-rose-50: #3a1a26;
+    --background-color-rose-100: #522233;
+    --background-color-orange-50: #38210f;
+    --background-color-violet-50: #2a2150;
+    --text-color-slate-300: #5b6a85;
+    --text-color-slate-400: #8492ab;
+    --text-color-slate-500: #9aa8bf;
+    --text-color-slate-600: #b4c0d2;
+    --text-color-slate-700: #cbd5e1;
+    --text-color-slate-800: #e2e8f0;
+    --text-color-slate-900: #f1f5f9;
+    --text-color-brand-500: #7f9cff;
+    --text-color-brand-600: #8ea8ff;
+    --text-color-brand-700: #adc0ff;
+    --text-color-brand-900: #d7e1ff;
+    --text-color-emerald-600: #34d399;
+    --text-color-emerald-700: #6ee7b7;
+    --text-color-emerald-800: #a7f3d0;
+    --text-color-amber-600: #fbbf24;
+    --text-color-amber-700: #fcd34d;
+    --text-color-amber-800: #fde68a;
+    --text-color-amber-900: #fef3c7;
+    --text-color-rose-600: #fb7185;
+    --text-color-rose-700: #fda4af;
+    --text-color-rose-800: #fecdd3;
+    --text-color-rose-900: #ffe4e6;
+    --text-color-orange-600: #fb923c;
+    --text-color-violet-700: #c4b5fd;
+    --border-color-slate-100: #222c42;
+    --border-color-slate-200: #2b364e;
+    --border-color-slate-300: #3b4964;
+    --ring-color-slate-200: #2b364e;
+    --ring-color-slate-300: #3f4d69;
+    --ring-color-brand-200: #334a95;
+    --ring-color-brand-300: #4560b8;
+    --ring-color-amber-200: #5c4517;
+    --ring-color-rose-200: #6b2a3d;
+    --ring-color-rose-300: #8f3a50;
+    --ring-color-emerald-300: #1f6f58;
+    --accent-color-brand-600: #7f9cff;
+  }
+}
+
 body {
-  background: #f6f7fb;
-  color: #0f172a;
+  background: var(--color-canvas);
+  color: var(--text-color-slate-900);
 }
 
 /* Clickable French words */
@@ -40,12 +170,12 @@ body {
 }
 .fr-word:hover,
 .fr-word:focus-visible {
-  background-color: var(--color-brand-100);
+  background-color: var(--background-color-brand-100);
   text-decoration-color: var(--color-brand-400);
   outline: none;
 }
 .fr-word[data-active="true"] {
-  background-color: var(--color-brand-200);
+  background-color: var(--background-color-brand-200);
 }
 
 /* Markdown documents */
@@ -53,7 +183,7 @@ body {
   font-size: 1.35rem;
   font-weight: 700;
   margin: 2rem 0 0.75rem;
-  color: #0f172a;
+  color: var(--text-color-slate-900);
 }
 .prose-doc h3 {
   font-size: 1.1rem;
@@ -63,12 +193,12 @@ body {
 .prose-doc p {
   margin: 0.75rem 0;
   line-height: 1.75;
-  color: #334155;
+  color: var(--text-color-slate-700);
 }
 .prose-doc ul,
 .prose-doc ol {
   margin: 0.75rem 0 0.75rem 1.5rem;
-  color: #334155;
+  color: var(--text-color-slate-700);
   line-height: 1.75;
 }
 .prose-doc ul {
@@ -82,11 +212,11 @@ body {
 }
 .prose-doc blockquote {
   border-left: 4px solid var(--color-brand-300);
-  background: var(--color-brand-50);
+  background: var(--background-color-brand-50);
   padding: 0.75rem 1rem;
   border-radius: 0 0.75rem 0.75rem 0;
   margin: 1rem 0;
-  color: #1e293b;
+  color: var(--text-color-slate-800);
 }
 .prose-doc blockquote p {
   margin: 0;
@@ -98,21 +228,21 @@ body {
   font-size: 0.95rem;
   overflow: hidden;
   border-radius: 0.75rem;
-  box-shadow: 0 0 0 1px #e2e8f0;
+  box-shadow: 0 0 0 1px var(--ring-color-slate-200);
 }
 .prose-doc th {
-  background: #f1f5f9;
+  background: var(--background-color-slate-100);
   text-align: left;
   font-weight: 600;
   padding: 0.6rem 0.8rem;
 }
 .prose-doc td {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--border-color-slate-200);
   padding: 0.6rem 0.8rem;
   vertical-align: top;
 }
 .prose-doc code {
-  background: #f1f5f9;
+  background: var(--background-color-slate-100);
   padding: 0.1rem 0.35rem;
   border-radius: 0.35rem;
   font-size: 0.9em;
@@ -131,7 +261,7 @@ body {
   color: inherit;
 }
 .prose-doc strong {
-  color: #0f172a;
+  color: var(--text-color-slate-900);
 }
 
 @keyframes pulse-ring {

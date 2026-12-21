@@ -47,7 +47,7 @@ export default function CoursesPage() {
             onClick={() => setFilter(f.key)}
             className={cn(
               "rounded-full px-4 py-1.5 text-sm font-medium ring-1 transition-colors",
-              filter === f.key ? "bg-brand-600 text-white ring-brand-600" : "bg-white text-slate-600 ring-slate-200 hover:bg-slate-50",
+              filter === f.key ? "bg-brand-600 text-white ring-brand-600" : "bg-surface text-slate-600 ring-slate-200 hover:bg-slate-50",
             )}
           >
             {f.label}

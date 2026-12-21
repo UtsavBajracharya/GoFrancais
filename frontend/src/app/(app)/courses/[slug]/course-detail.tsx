@@ -58,7 +58,7 @@ export function CourseDetail() {
       <ol className="space-y-3">
         {lessons.map((l, i) => (
           <li key={l.slug}>
-            <Link href={`/lessons/${l.slug}`} className="flex items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200 transition-shadow hover:shadow-md sm:p-5">
+            <Link href={`/lessons/${l.slug}`} className="flex items-center gap-4 rounded-2xl bg-surface p-4 ring-1 ring-slate-200 transition-shadow hover:shadow-md sm:p-5">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-600">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-slate-900">{l.title}</p>

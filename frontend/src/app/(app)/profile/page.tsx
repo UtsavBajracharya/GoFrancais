@@ -1,7 +1,8 @@
 "use client";
 
-import { AlertTriangle, Check, KeyRound, Settings2, Trash2, UserRound, Volume2 } from "lucide-react";
+import { AlertTriangle, Check, KeyRound, Palette, Settings2, Trash2, UserRound, Volume2 } from "lucide-react";
 import { useState, type SubmitEvent } from "react";
+import { ThemePicker } from "@/components/theme";
 import { Button, Card, Field, formatDate, inputClass, PageHeader, PageLoader } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -371,6 +372,14 @@ export default function ProfilePage() {
       </Card>
       {/* key: re-initialise the forms if the user record changes underneath (e.g. after reset). */}
       <DetailsForm key={`d-${user.id}`} user={user} />
+      <Card className="p-6">
+        <SectionTitle
+          icon={<Palette className="size-4" />}
+          title="Appearance"
+          subtitle="Saved on this device. System follows your device's light or dark setting."
+        />
+        <ThemePicker />
+      </Card>
       <PreferencesForm key={`p-${user.id}`} user={user} />
       <PasswordForm />
       <DangerZone />

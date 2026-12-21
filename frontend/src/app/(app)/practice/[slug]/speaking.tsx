@@ -297,7 +297,7 @@ export function ConversationExercise({ exercise }: { exercise: Exercise<Speaking
                   <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white">
                     <Bot className="size-3.5" />
                   </span>
-                  <div className="min-w-0 rounded-2xl rounded-tl-sm bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200">
+                  <div className="min-w-0 rounded-2xl rounded-tl-sm bg-surface px-4 py-3 shadow-sm ring-1 ring-slate-200">
                     <Bilingual fr={t.fr} en={t.en ?? ""} />
                   </div>
                 </div>

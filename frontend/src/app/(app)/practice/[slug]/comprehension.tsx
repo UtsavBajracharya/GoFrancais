@@ -211,7 +211,7 @@ function ListeningPlayer({ lines }: { lines: { fr: string; speaker?: string }[] 
     <Card className="flex flex-col items-center gap-4 bg-gradient-to-br from-brand-600 to-brand-800 p-8 text-white ring-0">
       <button
         onClick={play}
-        className="flex size-20 items-center justify-center rounded-full bg-white text-brand-700 shadow-lg transition-transform hover:scale-105"
+        className="flex size-20 items-center justify-center rounded-full bg-white text-(--color-brand-700) shadow-lg transition-transform hover:scale-105"
         aria-label={playing ? "Stop" : "Play recording"}
       >
         {playing ? <Pause className="size-9" /> : <Play className="ml-1 size-9" />}
@@ -240,7 +240,7 @@ function ListeningPlayer({ lines }: { lines: { fr: string; speaker?: string }[] 
             disabled={playing}
             className={cn(
               "flex items-center gap-1 rounded-lg px-3 py-1 text-sm font-medium",
-              Math.abs(effectiveRate - s.rate) < 0.01 ? "bg-white text-brand-700" : "text-white/80 hover:bg-white/10",
+              Math.abs(effectiveRate - s.rate) < 0.01 ? "bg-white text-(--color-brand-700)" : "text-white/80 hover:bg-white/10",
             )}
           >
             {s.label === "Slow" && <Snail className="size-3.5" />}
@@ -443,7 +443,7 @@ export function AccentBar({ onInsert = insertIntoFocused }: { onInsert?: (ch: st
           type="button"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => onInsert(a)}
-          className="h-8 min-w-8 rounded-lg bg-white px-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-brand-50 hover:text-brand-700"
+          className="h-8 min-w-8 rounded-lg bg-surface px-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 hover:bg-brand-50 hover:text-brand-700"
         >
           {a}
         </button>

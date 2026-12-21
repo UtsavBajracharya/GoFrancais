@@ -75,7 +75,7 @@ export default function ExamPrepPage() {
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex rounded-xl bg-white p-1 ring-1 ring-slate-200">
+        <div className="inline-flex rounded-xl bg-surface p-1 ring-1 ring-slate-200">
           {(Object.keys(EXAMS) as Exam[]).map((e) => (
             <button
               key={e}

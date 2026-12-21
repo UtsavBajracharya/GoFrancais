@@ -118,7 +118,7 @@ export function WordPopoverProvider({ children }: { children: ReactNode }) {
           ref={boxRef}
           role="dialog"
           aria-label={`Translation of ${target.word}`}
-          className="fixed z-50 rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-200"
+          className="fixed z-50 rounded-2xl bg-surface p-4 shadow-xl ring-1 ring-slate-200"
           style={style}
         >
           <div className="flex items-start justify-between gap-2">
@@ -387,13 +387,13 @@ export function SelectionTranslator() {
       {!result ? (
         <button
           onClick={translate}
-          className="mx-auto flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-lg hover:bg-slate-800"
+          className="mx-auto flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-lg hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Languages className="size-4" />}
           Translate selection
         </button>
       ) : (
-        <div className="rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-200">
+        <div className="rounded-2xl bg-surface p-4 shadow-xl ring-1 ring-slate-200">
           <div className="flex items-start justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
               {result.from === "fr" ? "French → English" : result.from === "en" ? "English → French" : "Error"}

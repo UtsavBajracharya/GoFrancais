@@ -134,7 +134,7 @@ export function WritingExercise({ exercise }: { exercise: Exercise<WritingConten
             lang="fr"
             spellCheck={false}
             placeholder="Écrivez votre texte ici…"
-            className="no-select-translate block w-full resize-y rounded-xl border-0 bg-slate-50 p-4 leading-relaxed text-slate-900 ring-1 ring-slate-200 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none"
+            className="no-select-translate block w-full resize-y rounded-xl border-0 bg-slate-50 p-4 leading-relaxed text-slate-900 ring-1 ring-slate-200 placeholder:text-slate-400 focus:bg-surface focus:ring-2 focus:ring-brand-500 focus:outline-none"
           />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <AccentBar />

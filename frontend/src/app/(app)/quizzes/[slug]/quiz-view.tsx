@@ -135,7 +135,7 @@ export function QuizView() {
           {result ? (
             <ResultBanner score={result.score} xp={result.xp} detail={`${result.correct} of ${result.total} correct · ${fmt(elapsed)}`} onRetry={begin} next={{ href: "/quizzes", label: "All quizzes" }} />
           ) : (
-            <div className="sticky top-16 z-10 -mx-2 rounded-2xl bg-white/90 px-4 py-3 shadow-sm ring-1 ring-slate-200 backdrop-blur">
+            <div className="sticky top-16 z-10 -mx-2 rounded-2xl bg-surface/90 px-4 py-3 shadow-sm ring-1 ring-slate-200 backdrop-blur">
               <div className="flex items-center justify-between gap-3 text-sm">
                 <span className="text-slate-600">
                   {answered}/{quiz.questions.length} answered
