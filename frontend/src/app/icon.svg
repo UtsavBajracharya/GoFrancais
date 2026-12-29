@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="r">
+      <rect width="64" height="64" rx="16" ry="16" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect x="0" y="0" width="21.34" height="64" fill="#2543e0" />
+    <rect x="21.33" y="0" width="21.34" height="64" fill="#f1f5f9" />
+    <rect x="42.66" y="0" width="21.34" height="64" fill="#e5484d" />
+  </g>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Geist, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="30" font-weight="900" letter-spacing="-1" fill="#0f172a">Go</text>
+</svg>
